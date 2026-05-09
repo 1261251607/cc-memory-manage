@@ -42,6 +42,18 @@ export CC_PROJECT_ARCHIVE="/你的/自定义/路径"
 
 不设置的话默认是 `~/cc_project/`。
 
+### v2.0 — 自动触发
+
+v2.0 新增了**主动嗅探**能力，符合以下条件时 Claude 会自动提议归档：
+
+| 信号 | 条件 | 行为 |
+|---|---|---|
+| **A — 功能交付** | 提交/推送了功能或修复，包含新能力或非直观技术坑 | 自动提议归档 |
+| **B — 知识积累** | 同一项目 4+ 轮有代码改动的实质性讨论 | 审查新知识 → 提议归档 |
+| **C — "记住了"** | 你说 "记住这个" / "别忘了" / "上次那个" | 立即归档 |
+
+更小时刻：v2.0 的 SKILL.md 仅 **136 行，~1,290 tokens**（所有用户 skill 中最小的），平时常驻上下文仅 ~50 tokens。
+
 ### 工作流程
 
 ```
@@ -109,6 +121,18 @@ export CC_PROJECT_ARCHIVE="/your/custom/path"
 ```
 
 Defaults to `~/cc_project/` if not set.
+
+### v2.0 — Proactive detection
+
+v2.0 adds **self-triggering intelligence**. Claude now proposes archiving automatically when:
+
+| Signal | Condition | Action |
+|---|---|---|
+| **A — Feature shipped** | A commit/push adds new capabilities or reveals a non-obvious pitfall | Auto-propose archiving |
+| **B — Knowledge built up** | 4+ substantive back-and-forth exchanges with code changes on the same project | Review → propose archiving |
+| **C — "Remember this"** | User says "remember this" / "don't forget" / "last time" | Archive immediately |
+
+By the numbers: v2.0 SKILL.md is **136 lines, ~1,290 tokens** (smallest user skill), with only ~50 tokens resident in context.
 
 ### Workflow
 
