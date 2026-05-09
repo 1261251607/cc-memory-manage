@@ -6,6 +6,8 @@ description: >
   Trigger when user creates, updates, or searches project memories;
   when they complain about memory wasting tokens; or when they ask to
   organize / clean up / archive project context.
+  ALSO self-trigger after features ship, 4+ substantive exchanges
+  accumulate, or user says "remember this" — proactively propose archiving.
 ---
 
 # cc_memory_manage — Project Memory Manager
@@ -28,6 +30,53 @@ export CC_PROJECT_ARCHIVE="/your/custom/path"
 
 On Windows `$HOME` resolves to `C:\Users\<You>\`. Forward-slash paths work
 everywhere — the skill writes them natively.
+
+## Proactive detection (self-trigger)
+
+You SHOULD invoke this skill without waiting for the user to ask when any of
+the following signals fire. Before archiving, ask the user a one-sentence
+confirmation ("Archive this to project memory? y/n").
+
+### Signal A — Feature shipped or bug fixed
+
+After a commit or push that completes a feature, fix, or significant refactor,
+check whether the change introduced:
+- New capabilities or behaviors worth remembering in future sessions
+- Non-obvious technical pitfalls discovered and solved
+- New files, scripts, or architecture patterns
+
+If yes → propose archiving under the relevant project.
+
+### Signal B — Project-knowledge accumulation
+
+When the same project has been the subject of **4+ substantive exchanges**
+(back-and-forth with code changes, not just Q&A) within a single session, the
+accumulated context is worth persisting. Review the conversation for:
+- Decisions made and their rationale
+- Technical constraints or environment-specific quirks discovered
+- Files created, deleted, or repurposed
+
+If there is material not already in the archive → propose archiving.
+
+### Signal C — "Remember this" moment
+
+When the user says anything like "记住这个", "别忘了", "remember this",
+"note this", "keep this in mind", or refers back to a past session's work
+("上次那个", "之前那个"), the referenced knowledge almost certainly
+belongs in project memory.
+
+### Project matching (existing vs. new)
+
+Before creating a new archive entry:
+1. Check the current working directory and git remote — do they match an
+   existing archived project's Location?
+2. Search existing `project.md` files in `~/cc_project/` for matching repo
+   URLs, directory paths, or project names.
+3. If no match → treat as new project (next sequential number).
+4. If match found → update the existing archive.
+
+**Fallback:** if the working directory is not a git repo and no existing archive
+matches, ask the user for the project name.
 
 ## Rules
 
