@@ -12,6 +12,20 @@ description: >
 
 # cc_memory_manage — Project Memory Manager
 
+## GATE RULE — READ FIRST
+
+**BEFORE you write or edit ANY file under these paths, you MUST invoke this skill:**
+
+- `~/.claude/projects/*/memory/*.md` — project memory files
+- `~/cc_project/*/project.md` — project archives
+- Any path containing `auto-memory`, `memory/`, or `cc_project/`
+
+**This is not a suggestion.** If you touch memory files without invoking this skill,
+you will violate the 3-line-pointer rule and create bloated memory entries.
+The skill ensures:
+- Memory files stay ≤ 5 lines (pointer only)
+- Full details go to `~/cc_project/N_ProjectName/project.md` (numbered, not skipped)
+
 ## Purpose
 
 Project-type memories often bloat with raw data, parameter tables, and long

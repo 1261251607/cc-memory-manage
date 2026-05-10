@@ -42,6 +42,18 @@ export CC_PROJECT_ARCHIVE="/你的/自定义/路径"
 
 不设置的话默认是 `~/cc_project/`。
 
+### v2.1.0 — Gate Rule（硬闸门）
+
+**发现的问题**：v2.0 的自动触发依赖模型"注意到"skill 描述中的触发条件——但这在长对话中天然不可靠。实际测试中，15 个 skill 同时在线，模型在处理复杂任务（如调试 WebSocket 连接）后顺手写 memory，完全不会想到要 invoke 一个专门的 skill。结果就是绕过了 3 行指针规则，直接写入膨胀的 memory 文件。
+
+**改进**：SKILL.md 头部新增 `GATE RULE` 区块——文件路径关键词触发：
+
+- 任何写入 `memory/`、`auto-memory`、`cc_project/` 目录的操作，必须先 invoke 本 skill
+- 不依赖语义判断（"功能交付了没""几轮对话了"），改用具体路径匹配
+- 格式："这不是建议" + 明确后果（"将违反 3 行指针规则"）
+
+**为什么路径触发比语义触发更可靠**：模型在 Write/Edit 工具调用前会检查文件路径；路径匹配是字符串级别的，不受对话长度、上下文拥挤影响。
+
 ### v2.0 — 自动触发
 
 v2.0 新增了**主动嗅探**能力，符合以下条件时 Claude 会自动提议归档：
@@ -52,7 +64,7 @@ v2.0 新增了**主动嗅探**能力，符合以下条件时 Claude 会自动提
 | **B — 知识积累** | 同一项目 4+ 轮有代码改动的实质性讨论 | 审查新知识 → 提议归档 |
 | **C — "记住了"** | 你说 "记住这个" / "别忘了" / "上次那个" | 立即归档 |
 
-更小时刻：v2.0 的 SKILL.md 仅 **136 行，~1,290 tokens**（所有用户 skill 中最小的），平时常驻上下文仅 ~50 tokens。
+v2.0 的 SKILL.md 仅 **136 行，~1,290 tokens**（所有用户 skill 中最小的），平时常驻上下文仅 ~50 tokens。
 
 ### 工作流程
 
@@ -122,6 +134,18 @@ export CC_PROJECT_ARCHIVE="/your/custom/path"
 
 Defaults to `~/cc_project/` if not set.
 
+### v2.1.0 — Gate Rule
+
+**Problem found**: v2.0's self-trigger relied on the model "noticing" trigger conditions in the skill description — but this is inherently unreliable in long conversations. In real-world testing, with 15 skills active, the model focused on complex debugging (e.g. WebSocket connection issues) wrote memory files directly without invoking the skill, bypassing the 3-line-pointer rule entirely.
+
+**Fix**: Added a `GATE RULE` block at the top of SKILL.md — file-path-based triggering:
+
+- Any write/edit to paths containing `memory/`, `auto-memory`, or `cc_project/` MUST invoke this skill first
+- Replaces semantic detection ("was a feature shipped?", "how many exchanges?") with concrete path matching
+- Format: "This is not a suggestion" + explicit consequences ("you will violate the 3-line-pointer rule")
+
+**Why path-based triggering is more reliable**: The model checks file paths before every Write/Edit call; path matching is string-level, unaffected by conversation length or context crowding.
+
 ### v2.0 — Proactive detection
 
 v2.0 adds **self-triggering intelligence**. Claude now proposes archiving automatically when:
@@ -132,7 +156,7 @@ v2.0 adds **self-triggering intelligence**. Claude now proposes archiving automa
 | **B — Knowledge built up** | 4+ substantive back-and-forth exchanges with code changes on the same project | Review → propose archiving |
 | **C — "Remember this"** | User says "remember this" / "don't forget" / "last time" | Archive immediately |
 
-By the numbers: v2.0 SKILL.md is **136 lines, ~1,290 tokens** (smallest user skill), with only ~50 tokens resident in context.
+v2.0 SKILL.md is **136 lines, ~1,290 tokens** (smallest user skill), with only ~50 tokens resident in context.
 
 ### Workflow
 
